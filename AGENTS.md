@@ -52,7 +52,10 @@
    - `.claude/settings.json` 必须保持 `attribution.commit: ""`、`attribution.pr: ""` 与 `sessionUrl: false`。
 3. **本地 `.githooks` 防线**：
    - 仓库启用 `core.hooksPath = .githooks`，提供可执行脚本 `.githooks/commit-msg` 与 `.githooks/pre-push`。
-   - `commit-msg` 在提交时拦截违规 AI 作者/提交者身份及禁用署名尾注；`pre-push` 阻止直接推送远端 `main` 分支，并对待推送提交范围做二次校验。
+   - `commit-msg` 和 `pre-push` 共用 [.githooks/commit-policy.sh](.githooks/commit-policy.sh)，检查作者、提交者、共同作者尾注、自动署名和提交标题。普通提交标题沿用组织的 Conventional Commits 格式，例如 `fix(ui): 修正键盘焦点顺序`。
+   - `pre-push` 禁止直推或删除远端 `main`。钩子对开发分支新增的提交逐一执行 `git verify-commit`，无法枚举提交、缺少签名或验签失败时拒绝推送。已在 `origin/main` 或远端目标历史中的提交不重复验签。
+   - SSH 验签优先使用 `gpg.ssh.allowedSignersFile`。未配置时，钩子从本仓 `user.signingkey` 指向的 `.pub` 文件临时构建信任清单。多人协作时请先核验公钥并配置可信签名人清单。
+   - 执行 `python3 -m unittest discover -s tests -v` 可在隔离仓库中复核钩子。测试仅使用一次性密钥。
 
 ---
 
