@@ -1,0 +1,19 @@
+name: PR Acceptance Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited, converted_to_draft]
+    branches: ["main"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  acceptance-gate:
+    uses: TekalApp/.github/.github/workflows/reusable-acceptance-gate.yml@3ed900b9a734aec77606a5cca10a6aa9486e9b75357bd1e234f58e4f43a3363f
+    permissions:
+      issues: read
+      pull-requests: read

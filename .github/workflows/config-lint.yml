@@ -1,0 +1,19 @@
+name: Config Lint
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions: {}
+
+jobs:
+  config-lint:
+    uses: TekalApp/.github/.github/workflows/reusable-config-lint.yml@3ed900b9a734aec77606a5cca10a6aa9486e9b75357bd1e234f58e4f43a3363f
+    permissions:
+      contents: read

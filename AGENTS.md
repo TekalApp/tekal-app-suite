@@ -48,7 +48,7 @@
      - `core.hooksPath = .githooks`
 2. **严禁任何 AI / Claude / Anthropic 署名**：
    - 严禁在 Git Author/Committer 姓名或邮箱、Commit Message、PR 标题/正文或配置文件中出现 Claude、Anthropic 或任何 AI 署名。
-   - 严禁附加 `Co-Authored-By:` 共同作者尾注、`noreply@anthropic.com`、`Generated with [Claude Code]` 或任何会话链接（仅 `.githooks/*` 与校验规则中的拦截匹配模式除外）。
+   - 严禁附加 `Co-Authored-By:` 共同作者尾注、Anthropic 域邮箱、AI 工具自动生成署名尾标或任何会话链接（仅 `.githooks/*` 与校验规则中的拦截匹配模式除外）。
    - `.claude/settings.json` 必须保持 `attribution.commit: ""`、`attribution.pr: ""` 与 `sessionUrl: false`。
 3. **本地 `.githooks` 防线**：
    - 仓库启用 `core.hooksPath = .githooks`，提供可执行脚本 `.githooks/commit-msg` 与 `.githooks/pre-push`。

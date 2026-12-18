@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  merge_group:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions: {}
+
+jobs:
+  project-build-test:
+    name: Project Build & Test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: M0 placeholder governance and hygiene check
+        run: |
+          set -euo pipefail
+          for f in AGENTS.md CLAUDE.md GEMINI.md .claude/settings.json .githooks/commit-msg .githooks/pre-push .github/CODEOWNERS .github/copilot-instructions.md .github/dependabot.yml staging/README.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error::缺少关键治理文件: $f"
+              exit 1
+            fi
+          done
+          echo "OK: 关键治理文件均存在"
+
+          python3 - <<'PY'
+          import pathlib, sys
+          bad_scheme = "file:" + "//"
+          for md in sorted(pathlib.Path(".").rglob("*.md")):
+              if ".git" in md.parts:
+                  continue
+              if bad_scheme in md.read_text(encoding="utf-8"):
+                  sys.exit(f"{md} 包含禁止的 {bad_scheme} 链接")
+          print("OK: 所有 Markdown 文档均无禁止的 file link")
+          PY
+
+          echo "INFO: M0 占位检查通过；M2+ 阶段在此接入 Rust/UI 构建与测试流水线。"
