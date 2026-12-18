@@ -1,0 +1,23 @@
+# Local temporary drafts and staging area
+/staging/*
+!/staging/README.md
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
