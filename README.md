@@ -54,10 +54,13 @@ python3 -m unittest discover -s tests -v
 | 跨仓治理工作流 | [config-lint.yml](./.github/workflows/config-lint.yml) / [issue-governance.yml](./.github/workflows/issue-governance.yml) / [pr-acceptance-gate.yml](./.github/workflows/pr-acceptance-gate.yml) / [release.yml](./.github/workflows/release.yml) | 调用 `TekalApp/.github` 锁定 SHA 的 Reusable Workflows |
 | 依赖更新配置 | [.github/dependabot.yml](./.github/dependabot.yml) | `github-actions` 周更分组策略 |
 | M0 验收记录 | [docs/governance/m0-verification.md](./docs/governance/m0-verification.md) | 3 仓 Rulesets、安全开关、`audit_org_drift.py` 与本地 Hook 负例实测档案 |
+| M0.1 复验记录 | [docs/governance/m0.1-verification.md](./docs/governance/m0.1-verification.md) | 提交签名和范围检查、远端阻断与恢复、单仓审计 |
 
 ---
 
-## 4. M0 治理收官成果摘要
+## 4. 治理交付与复验
+
+### M0 首轮验收
 
 Milestone `M0`（`M0: tekal-app-suite 仓内治理基建`）已完成 `#1` ~ `#4` 全部交付与验收闭环：
 
@@ -67,16 +70,20 @@ Milestone `M0`（`M0: tekal-app-suite 仓内治理基建`）已完成 `#1` ~ `#4
    - `main-protection`（ID `29891750`，`active`）：强制 PR、仅 Squash 合并、强制线性历史，并绑定 3 项 Required Status Checks（`acceptance-gate / Acceptance Gate`、`config-lint / Config & Hygiene Lint`、`Project Build & Test`）。
    - `semver-tag-protection`（ID `29891752`，`active`）：保护 `refs/tags/v*.*.*` 禁止删除、更新与非快进修改。
    - 安全能力全开：Private Vulnerability Reporting `enabled: true`，并开启 `secret_scanning`、`secret_scanning_push_protection`、`dependabot_security_updates`、`vulnerability-alerts`、`automated-security-fixes` 与 `immutable-releases`。
-   - 全组织漂移审计：`audit_org_drift.py` 实测 `Summary: total=94, ok=94, drift=0, skipped=0`。
+   - M0 首轮三仓使用 `audit_org_drift.py` 实测 `Summary: total=94, ok=94, drift=0, skipped=0`。
 4. **显式安全边界记录（`#3` / `#4`）**：
    - `required_approving_review_count: 0`：单人维护者防死锁边界，由强制 PR、仅 Squash、线性历史、作废旧审阅、未解决对话阻断、非归属变更额外审批与 3 项 Required Checks 构成等效门禁。
-   - `required_signatures`：M0 阶段暂未在 Ruleset 启用；维护者账号已补登 SSH Signing Key（`id=1441396`），将在 `TekalApp/tekal-gov` 评估网页端 Squash 合并签名兼容性后统一启用。
+   - `required_signatures`：M0 阶段暂未在 Ruleset 启用；维护者账号已补登 SSH Signing Key（`id=1441396`），是否启用由 `TekalApp/tekal-gov` 评估兼容性后决定。
 
 ---
 
+### M0.1 补充验收
+
+[PR #11](https://github.com/TekalApp/tekal-app-suite/pull/11) 已补齐提交标题、身份、消息和推送前验签。5 组隔离回归通过。GitHub 在同一提交的三项必需检查运行时报告 `blocked`，全部通过后报告 `clean`。单仓只读审计 42 项全部通过，详见 [M0.1 复验记录](docs/governance/m0.1-verification.md)。
+
 ## 5. 当前活跃阶段指引
 
-- **当前状态**：[M0](https://github.com/TekalApp/tekal-app-suite/milestone/1) 已归档。[M0.1](https://github.com/TekalApp/tekal-app-suite/milestone/2) 补齐本地提交校验，复核合并门禁并保留实测记录。后续 `M1` 计划推进 `PLAN.md` 与 `SECURITY_SPEC.md` 归仓去品牌化梳理及 Phase-1 工程任务拆单。
+- **当前状态**：[M0](https://github.com/TekalApp/tekal-app-suite/milestone/1) 已归档。[M0.1](https://github.com/TekalApp/tekal-app-suite/milestone/2) 已完成提交与合并门禁复验，里程碑关闭由维护者确认。后续 `M1` 计划推进 `PLAN.md` 与 `SECURITY_SPEC.md` 归仓去品牌化梳理及 Phase-1 工程任务拆单。
 - **标准研发准入流程**：
   1. 确认目标 Open Issue 的 `blocked_by` 均已关闭，并将其原生 `status` 更新为 `In progress`。
   2. 从最新 `origin/main` 切出短生命周期分支（`<issue>-<short-slug>`），严禁直推 `main`。
