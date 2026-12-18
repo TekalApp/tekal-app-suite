@@ -12,7 +12,7 @@ permissions: {}
 
 jobs:
   issue-governance:
-    uses: TekalApp/.github/.github/workflows/reusable-issue-governance.yml@3ed900b9a734aec77606a5cca10a6aa9486e9b75357bd1e234f58e4f43a3363f
+    uses: TekalApp/.github/.github/workflows/reusable-issue-governance.yml@8b76e8be059b447f787717c7d7ea0fc24674c85517b0b38c4b1feb114273d18b # TekalApp/.github PR #10
     permissions:
       issues: write
     with:
