@@ -4,7 +4,7 @@
 
 - **语言与风格**：仓库文档、PR 说明与注释以简洁平实的简体中文为主；客观真实、不确定先查证。
 - **链接禁区**：仓库内任何 `.md` 文件严禁出现 `file` 协议本地绝对路径链接，仅使用相对路径或 `https://` 链接。
-- **安全红线**：严格遵守 `SECURITY_SPEC.md` v2.7 四信任域边界（`KAS`、`Data-Core`、`STW`、`UI`），禁止越权持有密钥、直连外网或静默跳过安全检查。
+- **安全红线**：严格遵守 `SECURITY_SPEC.md` v2.8 四信任域边界（`KAS`、`Data-Core`、`STW`、`UI`），禁止越权持有密钥、直连外网或静默跳过安全检查。
 - **Issue 驱动与流程**：正式变更先核对 `blocked_by` 并更新 Issue Status 为 `In progress`，从最新 `origin/main` 切分支并通过 PR（`Closes #<id>`）合入，严禁直推 `main`；高危治理 PR 严禁 `gh pr merge --auto`。
 - **暂存与禁区**：M1+ 设计草稿与调研放 `/staging/`（禁止 `git add -f` 入库）；严禁提交任何密钥或凭据。
 - **禁 AI 署名**：严禁将 Claude / Anthropic / 任何 AI 写入 Git Author/Committer、Commit Message、PR 标题/正文或配置文件，禁止添加共同作者尾注或会话链接。

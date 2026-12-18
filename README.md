@@ -7,7 +7,7 @@ TekalApp 终端用户客户端套件仓库，承载后续桌面与移动端加�
 ## 1. 项目定位与安全架构红线
 
 - **仓库职责**：管理 `TekalApp/tekal-app-suite` 客户端代码、构建发布流水线及仓内研发治理规范。组织级治理基线与 Ruleset 模板由 [TekalApp/tekal-gov](https://github.com/TekalApp/tekal-gov) 统一维护，跨仓复用工作流与协作母版见 [TekalApp/.github](https://github.com/TekalApp/.github)。
-- **四信任域安全边界**：M1+ 客户端设计与实现严格遵循 `SECURITY_SPEC.md` v2.7 定义的 `Topo-Brokered` 四信任域进程隔离模型（详见 [AGENTS.md](./AGENTS.md)）：
+- **四信任域安全边界**：M1+ 客户端设计与实现严格遵循 `SECURITY_SPEC.md` v2.8 定义的 `Topo-Brokered` 四信任域进程隔离模型（详见 [AGENTS.md](./AGENTS.md)）：
   - `KAS`（密钥与策略权威）：唯一可持有设备根 `DMK`、库根 `VMK`、按库分离设备身份私钥与恢复秘密的进程，负责会话密钥派生与控制授权签发。
   - `Data-Core`（数据面引擎）：按授权取得短期域密钥（`DoK` / `DEK`），处理加密索引、分块、清单、CRDT 与 Outbox，并以 `WASM-PSW` 隔离沙箱承载不可信解析实例。
   - `STW`（同步传输）：向当前库绑定端点搬运密文并校验 `KAS` 签发的短期授权，严禁接触数据解密密钥。
@@ -55,6 +55,9 @@ python3 -m unittest discover -s tests -v
 | 依赖更新配置 | [.github/dependabot.yml](./.github/dependabot.yml) | `github-actions` 周更分组策略 |
 | M0 验收记录 | [docs/governance/m0-verification.md](./docs/governance/m0-verification.md) | 3 仓 Rulesets、安全开关、`audit_org_drift.py` 与本地 Hook 负例实测档案 |
 | M0.1 复验记录 | [docs/governance/m0.1-verification.md](./docs/governance/m0.1-verification.md) | 提交签名和范围检查、远端阻断与恢复、单仓审计 |
+| M1 接入约束 | [docs/design/m1.md](./docs/design/m1.md) | 四信任域宿主职责、两库接入约束与依赖锁定 |
+| M1 接入验收矩阵 | [docs/design/integration.md](./docs/design/integration.md) | C1 到 C24、I1 到 I10、E1 到 E5、故障对照与归责 |
+| M1 验证记录 | [docs/governance/m1-verification.md](./docs/governance/m1-verification.md) | 两路独立审核、来源核对、交叉检查脚本与未执行边界 |
 
 ---
 
@@ -81,9 +84,15 @@ Milestone `M0`（`M0: tekal-app-suite 仓内治理基建`）已完成 `#1` ~ `#4
 
 [PR #11](https://github.com/TekalApp/tekal-app-suite/pull/11) 已补齐提交标题、身份、消息和推送前验签。5 组隔离回归通过。GitHub 在同一提交的三项必需检查运行时报告 `blocked`，全部通过后报告 `clean`。单仓只读审计 42 项全部通过，详见 [M0.1 复验记录](docs/governance/m0.1-verification.md)。
 
+### M1 两库接入契约与联验设计
+
+[PR #16](https://github.com/TekalApp/tekal-app-suite/pull/16) 已合入，关联 [#13](https://github.com/TekalApp/tekal-app-suite/issues/13) 已关闭。两份产物明确四信任域宿主职责、Vault 与 Sync 两库接入约束、C1 到 C24 验收矩阵、I1 到 I10 场景组、E1 到 E5 五类证据判定，以及故障对照与归责表。两路独立审核和确认性复审通过，未发现 P0。文档交叉检查输出 `W1=6 E=5 F=10 L=6 I=10 T=26 C=24 mutations=5/5`，五种故意改错的样本全部被拒绝。Suite 入仓文档中的 Python 代码块共 1 个：`integration.md` 1 个，`m1.md` 0 个；Vault 与 Sync 的代码块见各仓 PR 的验证记录。
+
+M1 只完成文档评审。真实集成未执行，24 个场景全部未测；真实进程隔离、平台保护、WebDAV 与 S3 均未验证。`check_m1.py` 只核对文档之间的编号和映射，不能判断语义和实现是否安全。详见 [M1 验证记录](docs/governance/m1-verification.md)。
+
 ## 5. 当前活跃阶段指引
 
-- **当前状态**：[M0](https://github.com/TekalApp/tekal-app-suite/milestone/1) 已归档。[M0.1](https://github.com/TekalApp/tekal-app-suite/milestone/2) 已完成提交与合并门禁复验，里程碑关闭由维护者确认。后续 `M1` 计划推进 `PLAN.md` 与 `SECURITY_SPEC.md` 归仓去品牌化梳理及 Phase-1 工程任务拆单。
+- **当前状态**：M0 已归档，M0.1 已完成提交与合并门禁复验且里程碑已关闭。M1 设计文档已全部入仓；M1 里程碑保持 open，待维护者确认后关闭；M2 尚未开始规划。M2 及后续阶段的规划草稿不入库，由各里程碑自行处理；期间建过的规划页入仓 Task [#15](https://github.com/TekalApp/tekal-app-suite/issues/15) 已按 Not planned 关闭。当前不启动 M2 实现，也不启动产品开发。
 - **标准研发准入流程**：
   1. 确认目标 Open Issue 的 `blocked_by` 均已关闭，并将其原生 `status` 更新为 `In progress`。
   2. 从最新 `origin/main` 切出短生命周期分支（`<issue>-<short-slug>`），严禁直推 `main`。
