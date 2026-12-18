@@ -26,10 +26,13 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Test commit and push hooks in isolated repositories
+        run: python3 -m unittest discover -s tests -v
+
       - name: M0 placeholder governance and hygiene check
         run: |
           set -euo pipefail
-          for f in AGENTS.md CLAUDE.md GEMINI.md .claude/settings.json .githooks/commit-msg .githooks/pre-push .github/CODEOWNERS .github/copilot-instructions.md .github/dependabot.yml staging/README.md; do
+          for f in AGENTS.md CLAUDE.md GEMINI.md .claude/settings.json .githooks/commit-msg .githooks/commit-policy.sh .githooks/pre-push tests/test_hooks.py .github/CODEOWNERS .github/copilot-instructions.md .github/dependabot.yml staging/README.md; do
             if [ ! -f "$f" ]; then
               echo "::error::缺少关键治理文件: $f"
               exit 1

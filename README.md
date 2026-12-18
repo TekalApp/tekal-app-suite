@@ -26,6 +26,18 @@ TekalApp 终端用户客户端套件仓库，承载后续桌面与移动端加�
   - `gpg.format = ssh`、`commit.gpgsign = true`、`user.signingkey = /home/yangsen/.ssh/id_ed25519.pub`
   - `core.hooksPath = .githooks`
 
+### 本地提交与推送检查
+
+提交标题遵循组织 [Conventional Commits 规则](https://github.com/TekalApp/tekal-gov/blob/main/docs/governance/issue-and-milestone-spec.md)，例如 `fix(ui): 修正键盘焦点顺序`。`commit-msg` 先检查标题、身份和消息，Git 随后生成签名。`pre-push` 复查新增提交并逐个执行 `git verify-commit`。范围读取或验签失败时停止推送。
+
+SSH 验签优先使用已配置的 `gpg.ssh.allowedSignersFile`。单人开发未设置该项时，钩子使用本仓 `user.signingkey` 指向的 SSH 公钥文件（`.pub`）。如需推送其他维护者的提交，应先核实其公钥并配置可信签名人清单。分支历史不完整时先执行 `git fetch origin` 再重试。
+
+本地和 `Project Build & Test` 都可通过以下命令复现 [Hook 测试](tests/test_hooks.py)。测试需要 Git、Bash、Python 3 和 OpenSSH 的 `ssh-keygen`，使用临时仓库和一次性密钥，不推送到远端。
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ---
 
 ## 3. 仓内治理基础设施导航
@@ -36,9 +48,9 @@ TekalApp 终端用户客户端套件仓库，承载后续桌面与移动端加�
 | 工具路由入口 | [CLAUDE.md](./CLAUDE.md) / [GEMINI.md](./GEMINI.md) / [.github/copilot-instructions.md](./.github/copilot-instructions.md) | 统一指向 `AGENTS.md` 并重申核心开发红线 |
 | 禁署名配置 | [.claude/settings.json](./.claude/settings.json) | 保持 `attribution.commit: ""`、`attribution.pr: ""`、`sessionUrl: false` |
 | 代码所有权 | [.github/CODEOWNERS](./.github/CODEOWNERS) | 默认所有权路由（`* @janssenkm`） |
-| 本地 Git Hooks | [.githooks/commit-msg](./.githooks/commit-msg) / [.githooks/pre-push](./.githooks/pre-push) | 提交前拦截违规 AI 署名与尾注；推送前阻断直推 `main` 并复核提交范围 |
+| 本地 Git Hooks | [.githooks/commit-msg](./.githooks/commit-msg) / [.githooks/pre-push](./.githooks/pre-push) | 检查标题与署名，推送时验签并阻止直推 `main` |
 | 本地暂存区 | [staging/README.md](./staging/README.md) | M1+ 设计草稿、调研笔记与一次性 POC 本地暂存规范（除 `README.md` 外均被忽略） |
-| 占位构建与卫生检查 | [.github/workflows/ci.yml](./.github/workflows/ci.yml) | 提供 Required Check `Project Build & Test`（M0 占位治理与文档链接卫生检查） |
+| 占位构建与卫生检查 | [.github/workflows/ci.yml](./.github/workflows/ci.yml) | 提供 Required Check `Project Build & Test`（治理文件、文档链接与 Hook 回归检查） |
 | 跨仓治理工作流 | [config-lint.yml](./.github/workflows/config-lint.yml) / [issue-governance.yml](./.github/workflows/issue-governance.yml) / [pr-acceptance-gate.yml](./.github/workflows/pr-acceptance-gate.yml) / [release.yml](./.github/workflows/release.yml) | 调用 `TekalApp/.github` 锁定 SHA 的 Reusable Workflows |
 | 依赖更新配置 | [.github/dependabot.yml](./.github/dependabot.yml) | `github-actions` 周更分组策略 |
 | M0 验收记录 | [docs/governance/m0-verification.md](./docs/governance/m0-verification.md) | 3 仓 Rulesets、安全开关、`audit_org_drift.py` 与本地 Hook 负例实测档案 |
@@ -62,9 +74,9 @@ Milestone `M0`（`M0: tekal-app-suite 仓内治理基建`）已完成 `#1` ~ `#4
 
 ---
 
-## 5. 当前活跃阶段指引（M0 收官 -> M1 准备）
+## 5. 当前活跃阶段指引
 
-- **当前状态**：`M0` 仓内治理基建已完成收官；下一阶段将进入 `M1`，重点推进 `PLAN.md` 与 `SECURITY_SPEC.md` 归仓去品牌化梳理及 Phase-1 工程任务拆单。
+- **当前状态**：[M0](https://github.com/TekalApp/tekal-app-suite/milestone/1) 已归档。[M0.1](https://github.com/TekalApp/tekal-app-suite/milestone/2) 补齐本地提交校验，复核合并门禁并保留实测记录。后续 `M1` 计划推进 `PLAN.md` 与 `SECURITY_SPEC.md` 归仓去品牌化梳理及 Phase-1 工程任务拆单。
 - **标准研发准入流程**：
   1. 确认目标 Open Issue 的 `blocked_by` 均已关闭，并将其原生 `status` 更新为 `In progress`。
   2. 从最新 `origin/main` 切出短生命周期分支（`<issue>-<short-slug>`），严禁直推 `main`。
