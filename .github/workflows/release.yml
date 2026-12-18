@@ -1,0 +1,22 @@
+name: Release Draft
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  release:
+    uses: TekalApp/.github/.github/workflows/reusable-release-draft.yml@3ed900b9a734aec77606a5cca10a6aa9486e9b75357bd1e234f58e4f43a3363f
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      tag: ${{ github.ref_name }}
+      publish: false

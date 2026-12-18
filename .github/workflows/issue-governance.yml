@@ -1,0 +1,19 @@
+name: Issue Governance
+
+on:
+  issues:
+    types: [opened, edited, typed, untyped]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  issue-governance:
+    uses: TekalApp/.github/.github/workflows/reusable-issue-governance.yml@3ed900b9a734aec77606a5cca10a6aa9486e9b75357bd1e234f58e4f43a3363f
+    permissions:
+      issues: write
+    with:
+      issue_number: ${{ github.event.issue.number }}
