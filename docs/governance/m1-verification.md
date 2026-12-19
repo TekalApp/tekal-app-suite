@@ -2,7 +2,7 @@
 
 - **关联 Issue**：[TekalApp/tekal-app-suite#13](https://github.com/TekalApp/tekal-app-suite/issues/13)
 - **设计 PR**：[TekalApp/tekal-app-suite#16](https://github.com/TekalApp/tekal-app-suite/pull/16)
-- **收官 Issue**：[TekalApp/tekal-app-suite#14](https://github.com/TekalApp/tekal-app-suite/issues/14)
+- **结项 Issue**：[TekalApp/tekal-app-suite#14](https://github.com/TekalApp/tekal-app-suite/issues/14)
 - **验收日期**：2026-12-19
 - **适用范围**：本仓 M1 设计文档，以及 Vault #11 到 #14、Sync #11 到 #13 的契约来源
 - **基线版本**：2026-12-19 的 `PLAN.md` 与 `SECURITY_SPEC.md` v2.8
@@ -21,11 +21,11 @@
 4. `PLAN.md` Phase-1 交付物采用分阶段口径，即首发表、套件表、保留期限表。
 5. `PLAN.md` Phase-2 退出条件中的无卡身份改为无卡直登候选的负例与关闭态验证。
 
-## 2. 两路审核与确认性复审
+## 2. 逐批执行结果审核、返工复审与复跑记录
 
-两份设计文档经过内容与验收审核、独立复核与复跑。PR #16 首轮审核通过，带 5 条不阻断的 P3；确认性复审结论为通过，未发现 P0。
+两份设计文档的逐批执行结果审核、返工复审与复跑记录见 PR #16 评论区。PR #16 首轮审核通过，带 5 条不阻断的 P3（见本记录第 3 节）；返工复审结论为通过，未发现 P0。
 
-首轮通过后，曾按其中一条备忘把 `integration.md` 第 105 行的 `round_id` 改成 `round`。确认性复审发现 Vault `wire.md` 第 42 行的规范类型形状和第 55 行的正文均使用 `round_id`，第 149 行实验元组中的 `round` 只是缩写，于是撤回。
+首轮通过后，曾按其中一条备忘把 `integration.md` 第 105 行的 `round_id` 改成 `round`。返工复审发现 Vault `wire.md` 第 42 行的规范类型形状和第 55 行的正文均使用 `round_id`，第 7 节 W1-E 实验的元组定义中的 `round` 只是缩写，于是撤回。
 
 PR #16 的提交列表显示三次提交：
 
@@ -52,7 +52,7 @@ PR #16 的提交列表显示三次提交：
 2. `m1.md` 没有任何带条款号的基线引用。建议后续文档修订时补章节号。
 3. `m1.md` 第 14 行把 Sync 的两份契约并在一行，没写文件名。建议后续补为 `docs/spec/backends.md` 与 `docs/design/faults.md`。
 4. `integration.md` 第 113 行的运行状态词表没有基线“结果待核实”的对应槽位。建议后续联测记录设计时增加该状态，或明确记录映射。
-5. Vault `wire.md` 第 149 行实验元组使用缩写 `round`，与第 42 行和第 55 行的正式字段名 `round_id` 不一致。这一处在 Vault 仓，需要另行开 Issue 修正；本仓不处理，本次也未创建 Issue。
+5. Vault `wire.md` 第 7 节 W1-E 实验的元组定义使用缩写 `round`，与第 42 行和第 55 行的正式字段名 `round_id` 不一致。这一处在 Vault 仓，需要另行开 Issue 修正；本仓不处理，本次也未创建 Issue。
 
 ## 4. 跨仓对照与文档交叉检查
 
@@ -110,8 +110,8 @@ Vault 与 Sync 的代码块数目见各仓 PR 的验证记录，本记录不代�
 - 失败项：两份文档当前没有已记录的实测失败项；文中的失败是预期拒绝判据，不是已经复现的运行失败。
 - P3：见第 3 节，均不阻断；Vault `wire.md` 的缩写问题留在 Vault 仓另行处理。
 
-## 8. 收官状态
+## 8. 结项状态
 
-2026-12-19 读取 GitHub 实际状态：M1 里程碑 [#3](https://github.com/TekalApp/tekal-app-suite/milestone/3) 为 `open`，#13 已关闭并为 `Done`，#14 在收官 PR 合并前保持开放。M1 设计文档已全部入仓；M1 里程碑保持 open，待维护者确认后关闭；M2 尚未开始规划。
+2026-12-19 读取 GitHub 实际状态：M1 里程碑 [#3](https://github.com/TekalApp/tekal-app-suite/milestone/3) 为 `open`，#13 已关闭并为 `Done`，#14 在结项 PR 合并前保持开放。M1 设计文档已全部入仓；M2 尚未开始规划。该里程碑已于 2026-12-19 关闭。
 
 M2 及后续阶段的规划草稿不入库，由各里程碑自行处理。期间建过的规划页入仓 Task [#15](https://github.com/TekalApp/tekal-app-suite/issues/15) 已按 `Not planned` 关闭。
